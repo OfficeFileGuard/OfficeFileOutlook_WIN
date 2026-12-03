@@ -21,12 +21,22 @@ namespace OfficeFileGuard.App
             // Inizializza i radio button dal valore corrente.
             ClassicOnlyRadioButton.Checked = !AppSettings.IsOwaEnabled;
             ClassicAndOwaRadioButton.Checked = AppSettings.IsOwaEnabled;
+            ClassicAndOwaRadioButton.Click += ClassicAndOwaRadioButton_Click;  // al click lancia la funzione (da eliminare quando funzionerà anche per OWA)
             // Inizializza i bottoni editwhitelist e deletewhitelist
             //editwhitelistButton.Click += editwhitelistButton_Click;  //già inizializzato in MainForm.Designer.cs
             //deletewhitelistButton.Click += deletewhitelistButton_Click;  //già inizializzato in MainForm.Designer.cs
 
             // alla modifica del valore checked aggiunge (ed esegue) l'evento OutlookMode_CheckedChanged
             ClassicAndOwaRadioButton.CheckedChanged += OutlookMode_CheckedChanged;
+        }
+
+        // evento su click del radiobutton ClassicAndOwaRadioButton, da eliminare quando funzionerà anche per OWA
+        private void ClassicAndOwaRadioButton_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show(this,
+                "Whitelist support for OWA is not available yet, but it is coming soon.\r\n\r\n" +
+                "Until then, the OWA add-in keeps working as it does today, based on your own email address.",
+                "OWA support", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         // evento da eseguire quando uno dei due radiobutton viene modificato
@@ -176,6 +186,11 @@ namespace OfficeFileGuard.App
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
+        }
+
+        private void pictureBoxCroco_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

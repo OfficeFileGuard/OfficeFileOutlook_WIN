@@ -27,11 +27,31 @@ namespace OfficeFileGuard.Whitelist
 
 
         // lettura whitelist.txt
+        //commento iniziale nel file whitelist.txt:
+        private const string DefaultContent =
+@"# ==================================================
+# OfficeFileGuard - WHITELIST
+# ==================================================
+#
+# Add one domain per line
+# Comments can be added using the # character
+# Empty lines are ignored
+#
+# Examples:
+#
+# example.com    # Example domain
+# sample.com
+# mydomain.io
+#
+#
+# Add the domains you want to allow below:
+# ==================================================";
+
         public string LoadText()
         {
             return File.Exists(FilePath)
                 ? File.ReadAllText(FilePath, Encoding.UTF8)
-                : string.Empty;
+                : DefaultContent;
         }
 
         // salva text in whitelist.txt passando prima per un file temporaneo (evita problemi in caso malfunzionamenti durante la scrittura)

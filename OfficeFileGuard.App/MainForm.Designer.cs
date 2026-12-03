@@ -30,6 +30,17 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             this.TableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
+            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            this.deletewhitelistRoundedPanel = new OfficeFileGuard.App.RoundedPanel();
+            this.deletewhitelistlogoLabel = new System.Windows.Forms.Label();
+            this.deletewhitelistButton = new System.Windows.Forms.Button();
+            this.deletewhitelistLabel = new System.Windows.Forms.Label();
+            this.deletewhitelistHeadLabel = new System.Windows.Forms.Label();
+            this.editwhitelistRoundedPanel = new OfficeFileGuard.App.RoundedPanel();
+            this.editwhitelistlogoLabel = new System.Windows.Forms.Label();
+            this.editwhitelistButton = new System.Windows.Forms.Button();
+            this.editwhitelistLabel = new System.Windows.Forms.Label();
+            this.EditwhitelistHeadLabel = new System.Windows.Forms.Label();
             this.SettingsPanel = new OfficeFileGuard.App.RoundedPanel();
             this.roundedPanel1 = new OfficeFileGuard.App.RoundedPanel();
             this.warningLabel = new System.Windows.Forms.Label();
@@ -44,21 +55,9 @@
             this.MailClientLabel = new System.Windows.Forms.Label();
             this.SentingsLogoLabel = new System.Windows.Forms.Label();
             this.SettingTitle = new System.Windows.Forms.Label();
-            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.deletewhitelistRoundedPanel = new OfficeFileGuard.App.RoundedPanel();
-            this.deletewhitelistlogoLabel = new System.Windows.Forms.Label();
-            this.deletewhitelistButton = new System.Windows.Forms.Button();
-            this.deletewhitelistLabel = new System.Windows.Forms.Label();
-            this.deletewhitelistHeadLabel = new System.Windows.Forms.Label();
-            this.editwhitelistRoundedPanel = new OfficeFileGuard.App.RoundedPanel();
-            this.editwhitelistlogoLabel = new System.Windows.Forms.Label();
-            this.editwhitelistButton = new System.Windows.Forms.Button();
-            this.editwhitelistLabel = new System.Windows.Forms.Label();
-            this.EditwhitelistHeadLabel = new System.Windows.Forms.Label();
             this.FooterPanel = new System.Windows.Forms.Panel();
             this.tableFooterPanel = new System.Windows.Forms.TableLayoutPanel();
             this.panelFooter5 = new System.Windows.Forms.Panel();
-            this.pictureBoxCroco = new System.Windows.Forms.PictureBox();
             this.linkLabel5 = new System.Windows.Forms.LinkLabel();
             this.TitleFooter5 = new System.Windows.Forms.Label();
             this.panelFooter4 = new System.Windows.Forms.Panel();
@@ -77,21 +76,22 @@
             this.linkLabel1 = new System.Windows.Forms.LinkLabel();
             this.TitleFooter1 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
+            this.pictureBoxCroco = new System.Windows.Forms.PictureBox();
             this.HeaderPanel = new System.Windows.Forms.Panel();
             this.TableLayoutPanel.SuspendLayout();
-            this.SettingsPanel.SuspendLayout();
-            this.roundedPanel1.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             this.deletewhitelistRoundedPanel.SuspendLayout();
             this.editwhitelistRoundedPanel.SuspendLayout();
+            this.SettingsPanel.SuspendLayout();
+            this.roundedPanel1.SuspendLayout();
             this.FooterPanel.SuspendLayout();
             this.tableFooterPanel.SuspendLayout();
             this.panelFooter5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxCroco)).BeginInit();
             this.panelFooter4.SuspendLayout();
             this.panelFooter3.SuspendLayout();
             this.panelFooter2.SuspendLayout();
             this.panelFooter1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxCroco)).BeginInit();
             this.SuspendLayout();
             // 
             // TableLayoutPanel
@@ -110,172 +110,6 @@
             this.TableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.TableLayoutPanel.Size = new System.Drawing.Size(944, 497);
             this.TableLayoutPanel.TabIndex = 1;
-            // 
-            // SettingsPanel
-            // 
-            this.SettingsPanel.BackColor = System.Drawing.Color.White;
-            this.SettingsPanel.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(245)))), ((int)(((byte)(253)))));
-            this.SettingsPanel.BorderRadius = 20;
-            this.SettingsPanel.BorderSize = 3;
-            this.SettingsPanel.Controls.Add(this.roundedPanel1);
-            this.SettingsPanel.Controls.Add(this.label5);
-            this.SettingsPanel.Controls.Add(this.OWAExplanationLabel);
-            this.SettingsPanel.Controls.Add(this.OWALabel);
-            this.SettingsPanel.Controls.Add(this.OutlookonlyLabel);
-            this.SettingsPanel.Controls.Add(this.ClassicAndOwaRadioButton);
-            this.SettingsPanel.Controls.Add(this.ClassicOnlyRadioButton);
-            this.SettingsPanel.Controls.Add(this.MailClientLabel);
-            this.SettingsPanel.Controls.Add(this.SentingsLogoLabel);
-            this.SettingsPanel.Controls.Add(this.SettingTitle);
-            this.SettingsPanel.Location = new System.Drawing.Point(10, 3);
-            this.SettingsPanel.Margin = new System.Windows.Forms.Padding(10, 3, 3, 3);
-            this.SettingsPanel.Name = "SettingsPanel";
-            this.SettingsPanel.Size = new System.Drawing.Size(544, 388);
-            this.SettingsPanel.TabIndex = 0;
-            // 
-            // roundedPanel1
-            // 
-            this.roundedPanel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(245)))), ((int)(((byte)(253)))));
-            this.roundedPanel1.BorderColor = System.Drawing.Color.Transparent;
-            this.roundedPanel1.BorderRadius = 14;
-            this.roundedPanel1.BorderSize = 0;
-            this.roundedPanel1.Controls.Add(this.warningLabel);
-            this.roundedPanel1.Controls.Add(this.warningHeadLabel);
-            this.roundedPanel1.Controls.Add(this.warningLogoLabel);
-            this.roundedPanel1.Location = new System.Drawing.Point(38, 293);
-            this.roundedPanel1.Name = "roundedPanel1";
-            this.roundedPanel1.Size = new System.Drawing.Size(476, 87);
-            this.roundedPanel1.TabIndex = 9;
-            // 
-            // warningLabel
-            // 
-            this.warningLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(97)))), ((int)(((byte)(202)))));
-            this.warningLabel.Location = new System.Drawing.Point(38, 32);
-            this.warningLabel.Name = "warningLabel";
-            this.warningLabel.Size = new System.Drawing.Size(428, 53);
-            this.warningLabel.TabIndex = 2;
-            this.warningLabel.Text = "The whitelist is stored in your configuration. Only for OWA, it is securely synch" +
-    "ronized over the internet as needed (powered by Cloudflare).";
-            // 
-            // warningHeadLabel
-            // 
-            this.warningHeadLabel.AutoSize = true;
-            this.warningHeadLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 10.18868F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.warningHeadLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(97)))), ((int)(((byte)(202)))));
-            this.warningHeadLabel.Location = new System.Drawing.Point(38, 9);
-            this.warningHeadLabel.Name = "warningHeadLabel";
-            this.warningHeadLabel.Size = new System.Drawing.Size(214, 20);
-            this.warningHeadLabel.TabIndex = 1;
-            this.warningHeadLabel.Text = "Your settings are saved locally";
-            // 
-            // warningLogoLabel
-            // 
-            this.warningLogoLabel.AutoSize = true;
-            this.warningLogoLabel.Font = new System.Drawing.Font("Font Awesome 7 Free", 10.86792F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.warningLogoLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(97)))), ((int)(((byte)(202)))));
-            this.warningLogoLabel.Location = new System.Drawing.Point(10, 11);
-            this.warningLogoLabel.Name = "warningLogoLabel";
-            this.warningLogoLabel.Size = new System.Drawing.Size(25, 16);
-            this.warningLogoLabel.TabIndex = 0;
-            this.warningLogoLabel.Text = "☁️";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Segoe UI Semibold", 10.86792F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(97)))), ((int)(((byte)(202)))));
-            this.label5.Location = new System.Drawing.Point(71, 236);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(25, 21);
-            this.label5.TabIndex = 8;
-            this.label5.Text = "ⓘ";
-            this.label5.Click += new System.EventHandler(this.label5_Click_1);
-            // 
-            // OWAExplanationLabel
-            // 
-            this.OWAExplanationLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(97)))), ((int)(((byte)(202)))));
-            this.OWAExplanationLabel.Location = new System.Drawing.Point(94, 237);
-            this.OWAExplanationLabel.Name = "OWAExplanationLabel";
-            this.OWAExplanationLabel.Size = new System.Drawing.Size(309, 34);
-            this.OWAExplanationLabel.TabIndex = 7;
-            this.OWAExplanationLabel.Text = "Requires syncing the whitelist online via secure link. All other data and process" +
-    "ing remain strictly local.";
-            this.OWAExplanationLabel.Click += new System.EventHandler(this.label7_Click);
-            // 
-            // OWALabel
-            // 
-            this.OWALabel.AutoSize = true;
-            this.OWALabel.Location = new System.Drawing.Point(73, 213);
-            this.OWALabel.Name = "OWALabel";
-            this.OWALabel.Size = new System.Drawing.Size(217, 17);
-            this.OWALabel.TabIndex = 6;
-            this.OWALabel.Text = "Also use Outlook on the web (OWA)";
-            // 
-            // OutlookonlyLabel
-            // 
-            this.OutlookonlyLabel.AutoSize = true;
-            this.OutlookonlyLabel.Font = new System.Drawing.Font("Segoe UI", 8.830189F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.OutlookonlyLabel.Location = new System.Drawing.Point(74, 153);
-            this.OutlookonlyLabel.Name = "OutlookonlyLabel";
-            this.OutlookonlyLabel.Size = new System.Drawing.Size(229, 17);
-            this.OutlookonlyLabel.TabIndex = 5;
-            this.OutlookonlyLabel.Text = "Use the standard Outlook application.";
-            this.OutlookonlyLabel.Click += new System.EventHandler(this.label5_Click);
-            // 
-            // ClassicAndOwaRadioButton
-            // 
-            this.ClassicAndOwaRadioButton.AutoSize = true;
-            this.ClassicAndOwaRadioButton.Font = new System.Drawing.Font("Segoe UI Semibold", 10.18868F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ClassicAndOwaRadioButton.Location = new System.Drawing.Point(55, 186);
-            this.ClassicAndOwaRadioButton.Name = "ClassicAndOwaRadioButton";
-            this.ClassicAndOwaRadioButton.Size = new System.Drawing.Size(286, 24);
-            this.ClassicAndOwaRadioButton.TabIndex = 4;
-            this.ClassicAndOwaRadioButton.Text = "Outlook Classic + OWA / New Outlook";
-            this.ClassicAndOwaRadioButton.UseVisualStyleBackColor = true;
-            // 
-            // ClassicOnlyRadioButton
-            // 
-            this.ClassicOnlyRadioButton.AutoSize = true;
-            this.ClassicOnlyRadioButton.Checked = true;
-            this.ClassicOnlyRadioButton.Font = new System.Drawing.Font("Segoe UI Semibold", 10.18868F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ClassicOnlyRadioButton.Location = new System.Drawing.Point(56, 126);
-            this.ClassicOnlyRadioButton.Name = "ClassicOnlyRadioButton";
-            this.ClassicOnlyRadioButton.Size = new System.Drawing.Size(164, 24);
-            this.ClassicOnlyRadioButton.TabIndex = 3;
-            this.ClassicOnlyRadioButton.TabStop = true;
-            this.ClassicOnlyRadioButton.Text = "Outlook Classic only";
-            this.ClassicOnlyRadioButton.UseVisualStyleBackColor = true;
-            // 
-            // MailClientLabel
-            // 
-            this.MailClientLabel.AutoSize = true;
-            this.MailClientLabel.Font = new System.Drawing.Font("Segoe UI", 10.18868F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.MailClientLabel.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.MailClientLabel.Location = new System.Drawing.Point(52, 79);
-            this.MailClientLabel.Name = "MailClientLabel";
-            this.MailClientLabel.Size = new System.Drawing.Size(260, 20);
-            this.MailClientLabel.TabIndex = 2;
-            this.MailClientLabel.Text = "Choose which Outlook clients you use.";
-            // 
-            // SentingsLogoLabel
-            // 
-            this.SentingsLogoLabel.AutoSize = true;
-            this.SentingsLogoLabel.Font = new System.Drawing.Font("Font Awesome 7 Free Solid", 14.26415F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.SentingsLogoLabel.Location = new System.Drawing.Point(48, 41);
-            this.SentingsLogoLabel.Name = "SentingsLogoLabel";
-            this.SentingsLogoLabel.Size = new System.Drawing.Size(31, 21);
-            this.SentingsLogoLabel.TabIndex = 1;
-            this.SentingsLogoLabel.Text = "⚙";
-            // 
-            // SettingTitle
-            // 
-            this.SettingTitle.AutoSize = true;
-            this.SettingTitle.Font = new System.Drawing.Font("Segoe UI", 14.26415F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.SettingTitle.Location = new System.Drawing.Point(85, 34);
-            this.SettingTitle.Name = "SettingTitle";
-            this.SettingTitle.Size = new System.Drawing.Size(213, 30);
-            this.SettingTitle.TabIndex = 0;
-            this.SettingTitle.Text = "Application Settings";
             // 
             // tableLayoutPanel1
             // 
@@ -421,6 +255,173 @@
             this.EditwhitelistHeadLabel.Text = "Edit Whitelist";
             this.EditwhitelistHeadLabel.Click += new System.EventHandler(this.label6_Click);
             // 
+            // SettingsPanel
+            // 
+            this.SettingsPanel.BackColor = System.Drawing.Color.White;
+            this.SettingsPanel.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(245)))), ((int)(((byte)(253)))));
+            this.SettingsPanel.BorderRadius = 20;
+            this.SettingsPanel.BorderSize = 3;
+            this.SettingsPanel.Controls.Add(this.roundedPanel1);
+            this.SettingsPanel.Controls.Add(this.label5);
+            this.SettingsPanel.Controls.Add(this.OWAExplanationLabel);
+            this.SettingsPanel.Controls.Add(this.OWALabel);
+            this.SettingsPanel.Controls.Add(this.OutlookonlyLabel);
+            this.SettingsPanel.Controls.Add(this.ClassicAndOwaRadioButton);
+            this.SettingsPanel.Controls.Add(this.ClassicOnlyRadioButton);
+            this.SettingsPanel.Controls.Add(this.MailClientLabel);
+            this.SettingsPanel.Controls.Add(this.SentingsLogoLabel);
+            this.SettingsPanel.Controls.Add(this.SettingTitle);
+            this.SettingsPanel.Location = new System.Drawing.Point(10, 3);
+            this.SettingsPanel.Margin = new System.Windows.Forms.Padding(10, 3, 3, 3);
+            this.SettingsPanel.Name = "SettingsPanel";
+            this.SettingsPanel.Size = new System.Drawing.Size(544, 388);
+            this.SettingsPanel.TabIndex = 0;
+            // 
+            // roundedPanel1
+            // 
+            this.roundedPanel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(245)))), ((int)(((byte)(253)))));
+            this.roundedPanel1.BorderColor = System.Drawing.Color.Transparent;
+            this.roundedPanel1.BorderRadius = 14;
+            this.roundedPanel1.BorderSize = 0;
+            this.roundedPanel1.Controls.Add(this.warningLabel);
+            this.roundedPanel1.Controls.Add(this.warningHeadLabel);
+            this.roundedPanel1.Controls.Add(this.warningLogoLabel);
+            this.roundedPanel1.Location = new System.Drawing.Point(38, 293);
+            this.roundedPanel1.Name = "roundedPanel1";
+            this.roundedPanel1.Size = new System.Drawing.Size(476, 87);
+            this.roundedPanel1.TabIndex = 9;
+            // 
+            // warningLabel
+            // 
+            this.warningLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(97)))), ((int)(((byte)(202)))));
+            this.warningLabel.Location = new System.Drawing.Point(38, 32);
+            this.warningLabel.Name = "warningLabel";
+            this.warningLabel.Size = new System.Drawing.Size(428, 53);
+            this.warningLabel.TabIndex = 2;
+            this.warningLabel.Text = "The whitelist is stored in your configuration. Only for OWA, it is securely synch" +
+    "ronized over the internet as needed (powered by Cloudflare).";
+            // 
+            // warningHeadLabel
+            // 
+            this.warningHeadLabel.AutoSize = true;
+            this.warningHeadLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 10.18868F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.warningHeadLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(97)))), ((int)(((byte)(202)))));
+            this.warningHeadLabel.Location = new System.Drawing.Point(38, 9);
+            this.warningHeadLabel.Name = "warningHeadLabel";
+            this.warningHeadLabel.Size = new System.Drawing.Size(214, 20);
+            this.warningHeadLabel.TabIndex = 1;
+            this.warningHeadLabel.Text = "Your settings are saved locally";
+            // 
+            // warningLogoLabel
+            // 
+            this.warningLogoLabel.AutoSize = true;
+            this.warningLogoLabel.Font = new System.Drawing.Font("Font Awesome 7 Free", 10.86792F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.warningLogoLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(97)))), ((int)(((byte)(202)))));
+            this.warningLogoLabel.Location = new System.Drawing.Point(10, 11);
+            this.warningLogoLabel.Name = "warningLogoLabel";
+            this.warningLogoLabel.Size = new System.Drawing.Size(25, 16);
+            this.warningLogoLabel.TabIndex = 0;
+            this.warningLogoLabel.Text = "☁️";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Segoe UI Semibold", 10.86792F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(97)))), ((int)(((byte)(202)))));
+            this.label5.Location = new System.Drawing.Point(71, 236);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(25, 21);
+            this.label5.TabIndex = 8;
+            this.label5.Text = "ⓘ";
+            this.label5.Click += new System.EventHandler(this.label5_Click_1);
+            // 
+            // OWAExplanationLabel
+            // 
+            this.OWAExplanationLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(97)))), ((int)(((byte)(202)))));
+            this.OWAExplanationLabel.Location = new System.Drawing.Point(94, 237);
+            this.OWAExplanationLabel.Name = "OWAExplanationLabel";
+            this.OWAExplanationLabel.Size = new System.Drawing.Size(309, 34);
+            this.OWAExplanationLabel.TabIndex = 7;
+            this.OWAExplanationLabel.Text = "Requires syncing the whitelist online via secure link. All other data and process" +
+    "ing remain strictly local.";
+            this.OWAExplanationLabel.Click += new System.EventHandler(this.label7_Click);
+            // 
+            // OWALabel
+            // 
+            this.OWALabel.AutoSize = true;
+            this.OWALabel.Location = new System.Drawing.Point(73, 213);
+            this.OWALabel.Name = "OWALabel";
+            this.OWALabel.Size = new System.Drawing.Size(217, 17);
+            this.OWALabel.TabIndex = 6;
+            this.OWALabel.Text = "Also use Outlook on the web (OWA)";
+            // 
+            // OutlookonlyLabel
+            // 
+            this.OutlookonlyLabel.AutoSize = true;
+            this.OutlookonlyLabel.Font = new System.Drawing.Font("Segoe UI", 8.830189F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.OutlookonlyLabel.Location = new System.Drawing.Point(74, 153);
+            this.OutlookonlyLabel.Name = "OutlookonlyLabel";
+            this.OutlookonlyLabel.Size = new System.Drawing.Size(229, 17);
+            this.OutlookonlyLabel.TabIndex = 5;
+            this.OutlookonlyLabel.Text = "Use the standard Outlook application.";
+            this.OutlookonlyLabel.Click += new System.EventHandler(this.label5_Click);
+            // 
+            // ClassicAndOwaRadioButton
+            // 
+            this.ClassicAndOwaRadioButton.AutoCheck = false;
+            this.ClassicAndOwaRadioButton.AutoSize = true;
+            this.ClassicAndOwaRadioButton.Font = new System.Drawing.Font("Segoe UI Semibold", 10.18868F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ClassicAndOwaRadioButton.Location = new System.Drawing.Point(55, 186);
+            this.ClassicAndOwaRadioButton.Name = "ClassicAndOwaRadioButton";
+            this.ClassicAndOwaRadioButton.Size = new System.Drawing.Size(286, 24);
+            this.ClassicAndOwaRadioButton.TabIndex = 4;
+            this.ClassicAndOwaRadioButton.Text = "Outlook Classic + OWA / New Outlook";
+            this.ClassicAndOwaRadioButton.UseVisualStyleBackColor = true;
+            // 
+            // ClassicOnlyRadioButton
+            // 
+            this.ClassicOnlyRadioButton.AutoSize = true;
+            this.ClassicOnlyRadioButton.Checked = true;
+            this.ClassicOnlyRadioButton.Font = new System.Drawing.Font("Segoe UI Semibold", 10.18868F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ClassicOnlyRadioButton.Location = new System.Drawing.Point(56, 126);
+            this.ClassicOnlyRadioButton.Name = "ClassicOnlyRadioButton";
+            this.ClassicOnlyRadioButton.Size = new System.Drawing.Size(164, 24);
+            this.ClassicOnlyRadioButton.TabIndex = 3;
+            this.ClassicOnlyRadioButton.TabStop = true;
+            this.ClassicOnlyRadioButton.Text = "Outlook Classic only";
+            this.ClassicOnlyRadioButton.UseVisualStyleBackColor = true;
+            // 
+            // MailClientLabel
+            // 
+            this.MailClientLabel.AutoSize = true;
+            this.MailClientLabel.Font = new System.Drawing.Font("Segoe UI", 10.18868F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.MailClientLabel.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.MailClientLabel.Location = new System.Drawing.Point(52, 79);
+            this.MailClientLabel.Name = "MailClientLabel";
+            this.MailClientLabel.Size = new System.Drawing.Size(260, 20);
+            this.MailClientLabel.TabIndex = 2;
+            this.MailClientLabel.Text = "Choose which Outlook clients you use.";
+            // 
+            // SentingsLogoLabel
+            // 
+            this.SentingsLogoLabel.AutoSize = true;
+            this.SentingsLogoLabel.Font = new System.Drawing.Font("Font Awesome 7 Free Solid", 14.26415F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.SentingsLogoLabel.Location = new System.Drawing.Point(48, 41);
+            this.SentingsLogoLabel.Name = "SentingsLogoLabel";
+            this.SentingsLogoLabel.Size = new System.Drawing.Size(31, 21);
+            this.SentingsLogoLabel.TabIndex = 1;
+            this.SentingsLogoLabel.Text = "⚙";
+            // 
+            // SettingTitle
+            // 
+            this.SettingTitle.AutoSize = true;
+            this.SettingTitle.Font = new System.Drawing.Font("Segoe UI", 14.26415F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.SettingTitle.Location = new System.Drawing.Point(85, 34);
+            this.SettingTitle.Name = "SettingTitle";
+            this.SettingTitle.Size = new System.Drawing.Size(213, 30);
+            this.SettingTitle.TabIndex = 0;
+            this.SettingTitle.Text = "Application Settings";
+            // 
             // FooterPanel
             // 
             this.FooterPanel.BackColor = System.Drawing.Color.White;
@@ -465,16 +466,6 @@
             this.panelFooter5.Size = new System.Drawing.Size(186, 94);
             this.panelFooter5.TabIndex = 5;
             this.panelFooter5.Paint += new System.Windows.Forms.PaintEventHandler(this.panel4_Paint);
-            // 
-            // pictureBoxCroco
-            // 
-            this.pictureBoxCroco.Image = global::OfficeFileGuard.App.Properties.Resources.crocominimal;
-            this.pictureBoxCroco.Location = new System.Drawing.Point(4, 8);
-            this.pictureBoxCroco.Name = "pictureBoxCroco";
-            this.pictureBoxCroco.Size = new System.Drawing.Size(68, 33);
-            this.pictureBoxCroco.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBoxCroco.TabIndex = 2;
-            this.pictureBoxCroco.TabStop = false;
             // 
             // linkLabel5
             // 
@@ -696,6 +687,17 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "🌐";
             // 
+            // pictureBoxCroco
+            // 
+            this.pictureBoxCroco.Image = global::OfficeFileGuard.App.Properties.Resources.crocominimal4_thicker_transparent;
+            this.pictureBoxCroco.Location = new System.Drawing.Point(4, 8);
+            this.pictureBoxCroco.Name = "pictureBoxCroco";
+            this.pictureBoxCroco.Size = new System.Drawing.Size(68, 33);
+            this.pictureBoxCroco.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBoxCroco.TabIndex = 2;
+            this.pictureBoxCroco.TabStop = false;
+            this.pictureBoxCroco.Click += new System.EventHandler(this.pictureBoxCroco_Click);
+            // 
             // HeaderPanel
             // 
             this.HeaderPanel.BackColor = System.Drawing.Color.White;
@@ -730,20 +732,19 @@
             this.TopMost = true;
             this.Load += new System.EventHandler(this.MainForm_Load);
             this.TableLayoutPanel.ResumeLayout(false);
-            this.SettingsPanel.ResumeLayout(false);
-            this.SettingsPanel.PerformLayout();
-            this.roundedPanel1.ResumeLayout(false);
-            this.roundedPanel1.PerformLayout();
             this.tableLayoutPanel1.ResumeLayout(false);
             this.deletewhitelistRoundedPanel.ResumeLayout(false);
             this.deletewhitelistRoundedPanel.PerformLayout();
             this.editwhitelistRoundedPanel.ResumeLayout(false);
             this.editwhitelistRoundedPanel.PerformLayout();
+            this.SettingsPanel.ResumeLayout(false);
+            this.SettingsPanel.PerformLayout();
+            this.roundedPanel1.ResumeLayout(false);
+            this.roundedPanel1.PerformLayout();
             this.FooterPanel.ResumeLayout(false);
             this.tableFooterPanel.ResumeLayout(false);
             this.panelFooter5.ResumeLayout(false);
             this.panelFooter5.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxCroco)).EndInit();
             this.panelFooter4.ResumeLayout(false);
             this.panelFooter4.PerformLayout();
             this.panelFooter3.ResumeLayout(false);
@@ -752,6 +753,7 @@
             this.panelFooter2.PerformLayout();
             this.panelFooter1.ResumeLayout(false);
             this.panelFooter1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxCroco)).EndInit();
             this.ResumeLayout(false);
 
         }

@@ -103,6 +103,26 @@ namespace OfficeFileGuard.App.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap crocominimal4 {
+            get {
+                object obj = ResourceManager.GetObject("crocominimal4", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap crocominimal4_thicker_transparent {
+            get {
+                object obj = ResourceManager.GetObject("crocominimal4_thicker_transparent", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap officefileguard_icon {
             get {
                 object obj = ResourceManager.GetObject("officefileguard_icon", resourceCulture);

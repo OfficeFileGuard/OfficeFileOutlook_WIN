@@ -60,9 +60,9 @@ namespace OfficeFileGuard.Whitelist.Tests
         // ---------- lettura ----------
 
         [Fact]
-        public void LoadText_FileMissing_ReturnsEmptyString()
+        public void LoadText_FileMissing_ReturnsDefaultContent()
         {
-            Assert.Equal(string.Empty, _store.LoadText());
+            Assert.Contains("# OfficeFileGuard - WHITELIST", _store.LoadText());
         }
 
 

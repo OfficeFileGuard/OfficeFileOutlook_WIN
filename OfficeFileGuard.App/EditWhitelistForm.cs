@@ -79,6 +79,13 @@ namespace OfficeFileGuard.App
                 return;
             }
 
+            if (whitelistTextBox.Text != _originalText)
+            {
+                MessageBox.Show(this,
+                    "Whitelist saved.\r\n\r\nRestart Outlook to apply the changes.",
+                    "OfficeFileGuard", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+
             _originalText = whitelistTextBox.Text;
             DialogResult = DialogResult.OK;
         }

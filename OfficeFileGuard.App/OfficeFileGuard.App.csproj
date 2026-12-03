@@ -106,6 +106,8 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Resources\crocominimal4_thicker_transparent.png" />
+    <None Include="Resources\crocominimal4.png" />
     <None Include="Resources\crocominimal.png" />
     <None Include="Resources\bluecrocodile_logo.png" />
     <None Include="ControlPanelHeader.jpg" />
