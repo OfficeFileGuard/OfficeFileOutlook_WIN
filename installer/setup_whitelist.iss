@@ -1,5 +1,5 @@
 #define MyAppName "OfficeFileGuard"
-#define MyAppVersion "2.0.0"
+#define MyAppVersion "3.1.0"
 #define MyAppPublisher "BlueCrocodile"
 #define MyAppExeName "CrocoOfficeFileReserveToggle.Cli.exe"
 #define SourceBase "{#SourcePath}\..\.."
@@ -232,13 +232,35 @@ end;
 
 
 // Visualizza una finestra che propone la visualizzazione delle istruzioni per aggiungere il manifest in caso di OWA
+// Inoltre dopo richiesta di riavvio: se si sceglie no lancia subito OfficeFileGuard.exe (pannello di controllo dell'app), se si sceglie si registra il lancio dell'app nel registro HKLM per essere eseguito una sola volta subito dopo il riavvio
+// (è stato necessario combinare queste due funzionalità in una unica funzione perché se ne può lanciare una sola)
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   ResultCode: Integer;
+  AppPath: String;
 begin
-  if (CurStep = ssPostInstall) and (not WizardSilent()) then   // in caso di installazione silent (winget) non appare la finestra
+
+  // Finestra OWA (non appare in silent)
+  if (CurStep = ssPostInstall) and (not WizardSilent()) then
   begin
     if TaskDialogMsgBox('Using Outlook on the web or New Outlook?', 'You must also install the required plugin.', mbConfirmation, MB_YESNO, ['View instructions', 'No thanks'], IDYES) = IDYES then
       ShellExecAsOriginalUser('open', 'https://www.officefileguard.com/howtoinstall.html#owa-addin', '', '', SW_SHOWNORMAL, ewNoWait, ResultCode);
+  end;
+
+  // Avvio dell'app dopo la pagina finale (mai in silent)
+  if (CurStep = ssDone) and (not WizardSilent()) then
+  begin
+    AppPath := ExpandConstant('{app}\OfficeFileGuard.exe');
+
+    if WizardForm.YesRadio.Checked then
+    begin
+      // L'utente riavvia: l'app parte al prossimo logon
+      RegWriteStringValue(HKLM, 'Software\Microsoft\Windows\CurrentVersion\RunOnce', 'OfficeFileGuardLaunch', '"' + AppPath + '"');
+    end
+    else
+    begin
+      // L'utente non riavvia: avvio immediato, come utente normale (non elevato)
+      ExecAsOriginalUser(AppPath, '', '', SW_SHOWNORMAL, ewNoWait, ResultCode);
+    end;
   end;
 end;
