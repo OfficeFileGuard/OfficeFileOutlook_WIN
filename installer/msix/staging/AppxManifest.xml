@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+  xmlns:desktop5="http://schemas.microsoft.com/appx/manifest/desktop/windows10/5"
+  IgnorableNamespaces="uap uap10 rescap com desktop4 desktop5">
+
+  <!-- ATTENZIONE: Publisher deve coincidere ESATTAMENTE con il subject del certificato Certum
+       che firma l'MSIX. Verificalo prima del rilascio, ad esempio con:
+         (Get-ChildItem Cert:\CurrentUser\My | Where-Object Thumbprint -eq '<thumbprint>').Subject
+       La stringa qui sotto è quella che compare nel manifest VSTO: controlla che sia identica
+       (ordine dei campi, "S=" o "ST=", virgole e spazi). -->
+  <Identity Name="OfficeFileGuard.ContextMenu"
+            Publisher="CN=Open Source Developer Michele Cozzolino, O=Open Source Developer, L=Modena, S=Emilia-Romagna, C=IT"
+            Version="1.0.0.0"
+            ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>OfficeFileGuard</DisplayName>
+    <PublisherDisplayName>BlueCrocodile</PublisherDisplayName>
+    <Logo>Assets\logo.png</Logo>
+    <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
+  </Properties>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26200.0" />
+  </Dependencies>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="unvirtualizedResources" />
+  </Capabilities>
+
+  <Applications>
+    <!-- Executable deve esistere nella cartella esterna (la cartella di installazione). -->
+    <Application Id="App"
+                 Executable="CrocoOfficeFileReserveToggle.Cli.exe"
+                 uap10:TrustLevel="mediumIL"
+                 uap10:RuntimeBehavior="win32App">
+      <uap:VisualElements AppListEntry="none"
+                          DisplayName="OfficeFileGuard"
+                          Description="Toggle reserved"
+                          BackgroundColor="transparent"
+                          Square150x150Logo="Assets\logo.png"
+                          Square44x44Logo="Assets\logo.png" />
+      <Extensions>
+
+        <desktop4:Extension Category="windows.fileExplorerContextMenus">
+          <desktop4:FileExplorerContextMenus>
+            <!-- Adatta l'elenco alle estensioni gestite dalla shell extension esistente. -->
+            <desktop5:ItemType Type=".docx"><desktop5:Verb Id="ToggleReserved" Clsid="3F1D5A92-8C47-4E0B-B6D2-91A7C5E40F38" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".docm"><desktop5:Verb Id="ToggleReserved" Clsid="3F1D5A92-8C47-4E0B-B6D2-91A7C5E40F38" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".xlsx"><desktop5:Verb Id="ToggleReserved" Clsid="3F1D5A92-8C47-4E0B-B6D2-91A7C5E40F38" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".xlsm"><desktop5:Verb Id="ToggleReserved" Clsid="3F1D5A92-8C47-4E0B-B6D2-91A7C5E40F38" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".pptx"><desktop5:Verb Id="ToggleReserved" Clsid="3F1D5A92-8C47-4E0B-B6D2-91A7C5E40F38" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".pptm"><desktop5:Verb Id="ToggleReserved" Clsid="3F1D5A92-8C47-4E0B-B6D2-91A7C5E40F38" /></desktop5:ItemType>
+          </desktop4:FileExplorerContextMenus>
+        </desktop4:Extension>
+
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:SurrogateServer DisplayName="OfficeFileGuard - Toggle reserved">
+              <com:Class Id="3F1D5A92-8C47-4E0B-B6D2-91A7C5E40F38"
+                         Path="CrocoModernContextShellExtension.comhost.dll"
+                         ThreadingModel="STA" />
+            </com:SurrogateServer>
+          </com:ComServer>
+        </com:Extension>
+
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>

@@ -47,7 +47,7 @@ namespace CrocoIconOverlayShellExtension
         // Path dell'icona .ico da usare come iconoverlay  (
         private static readonly string IconPath = Path.Combine(
             Path.GetDirectoryName(typeof(CrocoOfficeOverlayHandler).Assembly.Location),
-            "lucchetto_tr.ico"
+            "lucchetto_tr_ol.ico"
         );
 
         // --- P/INVOKE ---

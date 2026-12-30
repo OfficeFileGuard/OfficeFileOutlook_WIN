@@ -16,7 +16,9 @@ AppId={{B8E5A5F4-72C3-4D5F-9C8E-1A2B3C4D5E6F}
 ;UsePreviousAppDir=yes
 ; fine nuove aggiunte
 
-MinVersion=10.0
+; si parte dalla versione win11
+MinVersion=10.0.22000
+
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
@@ -47,6 +49,14 @@ Source: "{#SourceBase}\src\CrocoOfficeFileReserveToggle.Cli\bin\x64\Release\Docu
 
 ; Overlay icon shell extension
 Source: "{#SourceBase}\CrocoIconOverlayShellExtension\bin\x64\Release\CrocoIconOverlayShellExtension.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceBase}\CrocoIconOverlayShellExtension\properties\lucchetto_tr_ol.ico"; DestDir: "{app}"; Flags: ignoreversion
+
+; Menu contestuale moderno (Windows 11)
+Source: "{#SourceBase}\CrocoModernContextShellExtension\bin\x64\Release\net10.0\CrocoModernContextShellExtension.comhost.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceBase}\CrocoModernContextShellExtension\bin\x64\Release\net10.0\CrocoModernContextShellExtension.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceBase}\CrocoModernContextShellExtension\bin\x64\Release\net10.0\CrocoModernContextShellExtension.runtimeconfig.json"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceBase}\CrocoModernContextShellExtension\bin\x64\Release\net10.0\CrocoModernContextShellExtension.deps.json"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceBase}\installer\msix\OfficeFileGuard_ContextMenu.msix"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceBase}\CrocoIconOverlayShellExtension\properties\lucchetto_tr.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 ; OfficeFileGuard (app Settings: gestione whitelist)
@@ -64,7 +74,6 @@ Source: "{#SourceBase}\src\OutlookFileGuard_addin\bin\x64\Release\DocumentFormat
 Source: "{#SourceBase}\src\OutlookFileGuard_addin\bin\x64\Release\DocumentFormat.OpenXml.Framework.dll"; DestDir: "{app}\addin"; Flags: ignoreversion
 Source: "{#SourceBase}\src\OutlookFileGuard_addin\bin\x64\Release\Microsoft.Office.Tools.Common.v4.0.Utilities.dll"; DestDir: "{app}\addin"; Flags: ignoreversion
 Source: "{#SourceBase}\src\OutlookFileGuard_addin\bin\x64\Release\Microsoft.Office.Tools.Outlook.v4.0.Utilities.dll"; DestDir: "{app}\addin"; Flags: ignoreversion
-
 
 ; QuickStart e License
 Source: "license.txt"; DestDir: "{app}"; Flags: ignoreversion
@@ -136,8 +145,10 @@ Root: HKLM; Subkey: "Software\Microsoft\Office\Outlook\Addins\OutlookFileGuard_a
 ; Mostra Quick Start al termine dell'installazione
 ;Filename: "{app}\QuickStart.txt"; Description: "Show QuickStart"; Flags: postinstall shellexec skipifsilent
 ;Filename: "https://www.officefileguard.com/howtoinstall.html"; Description: "Using Outlook on the web or New Outlook? View required plugin setup"; Flags: postinstall shellexec skipifsilent
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -WindowStyle Hidden -Command ""Add-AppxPackage -Path '{app}\OfficeFileGuard_ContextMenu.msix' -ExternalLocation '{app}'"""; Flags: runhidden runasoriginaluser; Check: IsDotNetRuntime10Installed; StatusMsg: "Registering the Windows 11 context menu..."
 
 [UninstallRun]
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -WindowStyle Hidden -Command ""Get-AppxPackage -AllUsers 'OfficeFileGuard.ContextMenu' | Remove-AppxPackage -AllUsers"""; Flags: runhidden; RunOnceId: "RemoveModernContextMenu"
 ; Riavvia Explorer dopo la disinstallazione
 Filename: "{cmd}"; Parameters: "/c taskkill /f /im explorer.exe & ping 127.0.0.1 -n 3 >nul & start explorer.exe"; Flags: runhidden; RunOnceId: "RestartExplorerUninstall"
 ;Filename: "{sys}\taskkill.exe"; Parameters: "/f /im explorer.exe"; Flags: waituntilterminated; RunOnceId: "RestartExplorerUninstall"
@@ -154,6 +165,87 @@ begin
   if RegQueryDWordValue(HKLM, 'SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full', 'Release', Release) then
     Result := Release >= 528040; // 528040 = .NET 4.8
 end;
+
+
+
+// Verifica presenza di runtime .NET 10 o superiore: esamina cartelle del runtime su disco (la stessa cosa che vede "dotnet --list-runtimes")
+function HasRuntime10OnDisk(): Boolean;
+var
+  FindRec: TFindRec;
+  Dot: Integer;
+  BasePath: String;
+begin
+  Result := False;
+  BasePath := ExpandConstant('{commonpf64}\dotnet\shared\Microsoft.NETCore.App\');
+  if FindFirst(BasePath + '*', FindRec) then
+  begin
+    try
+      repeat
+        if (FindRec.Attributes and FILE_ATTRIBUTE_DIRECTORY) <> 0 then
+        begin
+          Dot := Pos('.', FindRec.Name);
+          if (Dot > 1) and (StrToIntDef(Copy(FindRec.Name, 1, Dot - 1), 0) >= 10) then
+            Result := True;
+        end;
+      until Result or (not FindNext(FindRec));
+    finally
+      FindClose(FindRec);
+    end;
+  end;
+end;
+
+// Ripiego: registro, in una delle due viste
+function HasRuntime10InView(RootKey: Integer): Boolean;
+var
+  Versions: TArrayOfString;
+  I, Dot: Integer;
+begin
+  Result := False;
+  if RegGetValueNames(RootKey,
+       'SOFTWARE\dotnet\Setup\InstalledVersions\x64\sharedfx\Microsoft.NETCore.App',
+       Versions) then
+  begin
+    for I := 0 to GetArrayLength(Versions) - 1 do
+    begin
+      Dot := Pos('.', Versions[I]);
+      if (Dot > 1) and (StrToIntDef(Copy(Versions[I], 1, Dot - 1), 0) >= 10) then
+        Result := True;
+    end;
+  end;
+end;
+
+function IsDotNetRuntime10Installed(): Boolean;
+begin
+  Result := HasRuntime10OnDisk() or HasRuntime10InView(HKLM64) or HasRuntime10InView(HKLM32);
+end;
+
+
+// Scarica e installa il runtime se manca. Non blocca mai l'installazione.
+procedure EnsureDotNetRuntime();
+var
+  ResultCode: Integer;
+begin
+  if IsDotNetRuntime10Installed() then Exit;
+
+  Log('.NET 10 runtime not found: downloading it');
+  try
+    DownloadTemporaryFile('https://aka.ms/dotnet/10.0/dotnet-runtime-win-x64.exe',
+      'dotnet-runtime-win-x64.exe', '', nil);
+    if Exec(ExpandConstant('{tmp}\dotnet-runtime-win-x64.exe'),
+         '/install /quiet /norestart', '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+      Log('.NET runtime installer exit code: ' + IntToStr(ResultCode))
+    else
+      Log('Could not start the .NET runtime installer');
+  except
+    Log('.NET runtime download failed: ' + GetExceptionMessage);
+  end;
+
+  if (not IsDotNetRuntime10Installed()) and (not WizardSilent()) then
+    MsgBox('The .NET 10 runtime could not be installed, so the Windows 11 context-menu entry was not enabled.' + #13#10 +
+           'Everything else works. You can install the runtime later and run this setup again.',
+           mbInformation, MB_OK);
+end;
+
 
 function GetUninstallString(): String;
 var
@@ -239,6 +331,10 @@ var
   ResultCode: Integer;
   AppPath: String;
 begin
+
+    // Runtime .NET 10 per il menu moderno di Windows 11 (anche in silent)
+  if CurStep = ssInstall then
+    EnsureDotNetRuntime();
 
   // Finestra OWA (non appare in silent)
   if (CurStep = ssPostInstall) and (not WizardSilent()) then
