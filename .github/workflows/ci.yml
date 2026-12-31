@@ -9,7 +9,7 @@ on:
 
 jobs:
   build-and-test:
-    runs-on: windows-2022
+    runs-on: windows-2025 # windows-2022
 
     steps:
       - name: Checkout
@@ -18,7 +18,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '10.0.x'
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v3
@@ -26,11 +26,12 @@ jobs:
       - name: Restore NuGet packages
         run: nuget restore OfficeFileOutlook_WIN.sln
 
-      - name: Install VSTO Build Tools
-        run: choco install visualstudio2022buildtools --package-parameters "--add Microsoft.VisualStudio.Workload.OfficeBuildTools --includeRecommended" --yes
+#      - name: Install VSTO Build Tools
+#        run: choco install visualstudio2022buildtools --package-parameters "--add Microsoft.VisualStudio.Workload.OfficeBuildTools --includeRecommended" --yes
 
       - name: Build solution
-        run: msbuild OfficeFileOutlook_WIN.sln /p:Configuration=Release /p:Platform=x64 /p:SignManifests=true /p:SignAssembly=true
+        run: msbuild OfficeFileOutlook_WIN.sln /p:Configuration=Release /p:Platform=x64 /p:SignManifests=false /p:SignAssembly=truefalse
+        # ATTENZIONE I PACCHETTI PRODOTTI DA ACTION NON SONO FIRMATI. SU RELEASE CARICHEREMO I PACCHETTI FIRMATI A MANO LOCALMENTE
 
       - name: Run tests
         run: dotnet test tests/CrocoOfficeFileGuard.Core.Tests/CrocoOfficeFileGuard.Core.Tests.csproj --configuration Release --verbosity normal
