@@ -47,9 +47,11 @@ jobs:
       - name: Build installer
         run: |
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\setup.iss
+          Get-ChildItem -Path "installer\output\*.exe" | Rename-Item -NewName { $_.BaseName + "_unsigned" + $_.Extension }
+
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OfficeFileGuard-Setup
-          path: installer\output\*.exe
+          name: OfficeFileGuard-Setup_unsigned
+          path: installer\output\*_unsigned.exe
