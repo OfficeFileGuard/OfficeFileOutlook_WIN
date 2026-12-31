@@ -33,7 +33,9 @@ jobs:
 #        run: choco install visualstudio2022buildtools --package-parameters "--add Microsoft.VisualStudio.Workload.OfficeBuildTools --includeRecommended" --yes
 
       - name: Build solution
-        run: msbuild OfficeFileOutlook_WIN.sln /p:Configuration=Release /p:Platform=x64 /p:SignManifests=false /p:SignAssembly=truefalse
+        run: |
+          $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject "CN=OfficeFileGuardCI" -CertStoreLocation "Cert:\CurrentUser\My"
+          msbuild OfficeFileOutlook_WIN.sln /p:Configuration=Release /p:Platform=x64 /p:SignManifests=true /p:ManifestCertificateThumbprint="$($cert.Thumbprint)" /p:SignAssembly=false
         # ATTENZIONE I PACCHETTI PRODOTTI DA ACTION NON SONO FIRMATI. SU RELEASE CARICHEREMO I PACCHETTI FIRMATI A MANO LOCALMENTE
 
       - name: Run tests
