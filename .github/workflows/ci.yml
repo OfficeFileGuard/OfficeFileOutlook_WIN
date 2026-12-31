@@ -27,7 +27,9 @@ jobs:
         run: nuget restore OfficeFileOutlook_WIN.sln
 
       - name: Install VSTO Runtime
-        run: choco install vstor --yes        
+        run: |
+          Invoke-WebRequest -Uri "https://microsoft.com" -OutFile "$env:TEMP\vstor_redist.exe"
+          Start-Process -FilePath "$env:TEMP\vstor_redist.exe" -ArgumentList "/q /norestart" -Wait
 
 #      - name: Install VSTO Build Tools
 #        run: choco install visualstudio2022buildtools --package-parameters "--add Microsoft.VisualStudio.Workload.OfficeBuildTools --includeRecommended" --yes
