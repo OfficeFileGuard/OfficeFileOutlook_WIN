@@ -26,6 +26,9 @@ jobs:
       - name: Restore NuGet packages
         run: nuget restore OfficeFileOutlook_WIN.sln
 
+      - name: Install VSTO Runtime
+        run: choco install vstor --yes        
+
 #      - name: Install VSTO Build Tools
 #        run: choco install visualstudio2022buildtools --package-parameters "--add Microsoft.VisualStudio.Workload.OfficeBuildTools --includeRecommended" --yes
 
